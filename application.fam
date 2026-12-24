@@ -1,0 +1,8 @@
+App(
+    appid="neon_survivor",
+    name="Neon Survivor",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="neon_survivor_app",
+    stack_size=3 * 1024,
+    fap_category="Games",
+)
