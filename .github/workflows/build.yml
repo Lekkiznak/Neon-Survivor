@@ -34,10 +34,20 @@ jobs:
           echo "Checking generated FAP files..."
           find dist -type f -name "*.fap"
 
-      - name: Upload FAP
+      - name: Package SD card archive
+        run: |
+          mkdir -p package/apps/Games
+          find dist -type f -name "*.fap" -exec cp {} package/apps/Games/ \;
+          cp README.md package/README.md
+          cd package
+          zip -9 -r ../Neon-Survivor-FAP.zip apps README.md
+
+      - name: Upload FAP package
         uses: actions/upload-artifact@v4
         with:
           name: Neon-Survivor-FAP
-          path: dist/*.fap
+          path: |
+            dist/*.fap
+            Neon-Survivor-FAP.zip
           if-no-files-found: error
           compression-level: 9
