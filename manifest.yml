@@ -1,0 +1,15 @@
+
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/Lekkiznak/Neon-Survivor.git
+    commit_sha: REPLACE_WITH_COMMIT_SHA
+
+short_description: "A futuristic arcade survival game for Flipper Zero."
+
+description: "@README.md"
+
+changelog: "@./changelog.md"
+
+screenshots:
+  - screenshots/ss0.png
