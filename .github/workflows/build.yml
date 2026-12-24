@@ -16,6 +16,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install uFBT
+        run: python -m pip install ufbt
+
       - name: Download SDK
         run: ufbt update --channel=release
 
@@ -28,3 +31,4 @@ jobs:
           name: Neon-Survivor-FAP
           path: dist/*.fap
           if-no-files-found: error
+
