@@ -1,24 +1,43 @@
+
 name: Build Neon Survivor
+
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - name: Install uFBT
-        run: python -m pip install ufbt
-      - name: Download SDK
+        run: python -m pip install --upgrade ufbt
+
+      - name: Update Flipper SDK
         run: ufbt update --channel=release
+
       - name: Build FAP
         run: ufbt
-      - uses: actions/upload-artifact@v4
+
+      - name: Check output
+        run: |
+          echo "Checking generated FAP files..."
+          find dist -type f -name "*.fap"
+
+      - name: Upload FAP
+        uses: actions/upload-artifact@v4
         with:
           name: Neon-Survivor-FAP
           path: dist/*.fap
           if-no-files-found: error
+          compression-level: 9
